@@ -1,5 +1,5 @@
 'use strict';
-window.EMOM_JS = 'v16';
+window.EMOM_JS = 'v17';
 /* ---------- Workout data (edit reps here) ---------- */
 const PROGRAMMES = {
   women: { label: 'WOMEN', workouts: [
@@ -140,7 +140,7 @@ const DURATIONS = [12, 16, 20];
 
 /* ---------- Exercise library for "Build your own" (edit here) ---------- */
 const EXCAT = [['push', 'PUSH', 'PUSH'], ['pull', 'PULL', 'PULL'], ['core', 'CORE', 'TUMBO'], ['legs', 'LEGS', 'MIGUU'], ['wt', 'WEIGHTS', 'UZITO']];
-// [name, category, standard reps, needs ('' none, 'bar' pull-up bar, 'wt' kettlebell or dumbbell), how to do it]
+// [name, category, standard reps, needs ('' none, 'bar' pull-up bar, 'dip' dip bars or rings, 'wt' kettlebell or dumbbell), how to do it]
 const EXLIB = [
   ['Push-ups', 'push', '10 reps', '', 'Hands under your shoulders, body in one straight line from head to heels. Lower your chest to just above the floor, then press back up. Knees down is fine if you cannot keep the line.'],
   ['Wide push-ups', 'push', '8 reps', '', 'Like a push-up, but with your hands a little wider than your shoulders. This works your chest more. Keep your body straight and lower slowly.'],
@@ -149,6 +149,9 @@ const EXLIB = [
   ['Pseudo planche push-ups', 'push', '5 reps', '', 'Turn your fingers to point back or out, with your hands near your hips. Lean your shoulders forward past your hands, then bend your elbows close to your body and press up. Hard on wrists and shoulders, so lean only as far as is comfortable.'],
   ['Mike Tyson push-ups', 'push', '5 reps', '', 'Get in push-up position with the backs of your feet against a wall. Lower your chest like a normal push-up. As you press up, rock your hips back toward your heels, then slide forward to the start. One flowing move, so go slowly at first.'],
   ['Archer push-ups', 'push', '4 per side', '', 'Hands wide apart. Lower your body toward one hand while the other arm stays straight out to the side, then press back up and switch sides. A step toward one-arm push-ups.'],
+  ['Bench dips', 'push', '12 reps', '', 'Sit on the edge of a stable bench or chair with your hands next to your hips. Slide your hips off the edge, bend your elbows to lower your body, then press back up. Keep your hips close to the bench. Bending your knees makes it easier.'],
+  ['Bar dips', 'push', '6 reps', 'dip', 'Support yourself on two parallel bars with straight arms and your shoulders pushed down. Bend your elbows to lower until your upper arms are about parallel to the floor, then press back up. Lean forward a little to work your chest more.'],
+  ['Ring dips', 'push', '4 reps', 'dip', 'Like bar dips, but on rings, which move. Keep the rings close to your body and turn them slightly outward at the top. Much harder than bars, so go slowly with a few reps first.'],
   ['Pull-ups', 'pull', '6 reps', 'bar', 'Overhand grip, hands about shoulder-width apart. Start hanging with straight arms, pull until your chin passes the bar, then lower slowly.'],
   ['Close-grip pull-ups', 'pull', '5 reps', 'bar', 'Overhand grip with your hands close together, about a fist apart. Pull your chin over the bar. This works your arms and the middle of your back more.'],
   ['Wide-grip pull-ups', 'pull', '5 reps', 'bar', 'Overhand grip with your hands wider than your shoulders. Pull your chest toward the bar. This works your sides and upper back more.'],
@@ -692,7 +695,7 @@ if (typeof document !== 'undefined') (function () {
     h.push('<div class="seg five" id="buCats">' + EXCAT.map(c => '<button data-bu="cat" data-c="' + c[0] + '" class="' + (c[0] === b.cat ? 'on' : '') + '">' + catName(c[0]) + '</button>').join('') + '</div>');
     EXLIB.filter(e => e[1] === b.cat).forEach(e => {
       const added = b.picks.includes(e[0]), full = n >= 4;
-      const tag = e[3] === 'bar' ? L('needs a bar', 'inahitaji bar') : e[3] === 'wt' ? L('needs a weight', 'inahitaji uzito') : L('no equipment', 'bila vifaa');
+      const tag = e[3] === 'bar' ? L('needs a bar', 'inahitaji bar') : e[3] === 'dip' ? L('needs dip bars or rings', 'inahitaji bar za dips au rings') : e[3] === 'wt' ? L('needs a weight', 'inahitaji uzito') : L('no equipment', 'bila vifaa');
       h.push('<div class="bu-row"><div><b>' + esc(e[0]) + '</b><small>' + esc(trReps(e[2])) + ' · ' + tag + '</small></div>' +
         '<button class="bu-i" data-bu="info" data-n="' + esc(e[0]) + '" aria-label="How to">?</button>' +
         '<button class="bu-add" data-bu="add" data-n="' + esc(e[0]) + '"' + (added || full ? ' disabled' : '') + '>' + (added ? L('ADDED', 'IMEONGEZWA') : L('ADD', 'ONGEZA')) + '</button></div>');
