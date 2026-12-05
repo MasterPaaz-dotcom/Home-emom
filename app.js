@@ -140,7 +140,7 @@ const DURATIONS = [12, 16, 20];
 
 /* ---------- Exercise library for "Build your own" (edit here) ---------- */
 const EXCAT = [['push', 'PUSH', 'PUSH'], ['pull', 'PULL', 'PULL'], ['core', 'CORE', 'TUMBO'], ['legs', 'LEGS', 'MIGUU'], ['wt', 'WEIGHTS', 'UZITO']];
-// [name, category, standard reps, needs ('' none, 'bar' pull-up bar, 'dip' dip bars or rings, 'wt' kettlebell or dumbbell), how to do it]
+// [name, category, standard reps, needs ('' none, 'bar' pull-up bar, 'wt' kettlebell or dumbbell), how to do it]
 const EXLIB = [
   ['Push-ups', 'push', '10 reps', '', 'Hands under your shoulders, body in one straight line from head to heels. Lower your chest to just above the floor, then press back up. Knees down is fine if you cannot keep the line.'],
   ['Wide push-ups', 'push', '8 reps', '', 'Like a push-up, but with your hands a little wider than your shoulders. This works your chest more. Keep your body straight and lower slowly.'],
@@ -149,9 +149,6 @@ const EXLIB = [
   ['Pseudo planche push-ups', 'push', '5 reps', '', 'Turn your fingers to point back or out, with your hands near your hips. Lean your shoulders forward past your hands, then bend your elbows close to your body and press up. Hard on wrists and shoulders, so lean only as far as is comfortable.'],
   ['Mike Tyson push-ups', 'push', '5 reps', '', 'Get in push-up position with the backs of your feet against a wall. Lower your chest like a normal push-up. As you press up, rock your hips back toward your heels, then slide forward to the start. One flowing move, so go slowly at first.'],
   ['Archer push-ups', 'push', '4 per side', '', 'Hands wide apart. Lower your body toward one hand while the other arm stays straight out to the side, then press back up and switch sides. A step toward one-arm push-ups.'],
-  ['Bench dips', 'push', '12 reps', '', 'Sit on the edge of a stable bench or chair with your hands next to your hips. Slide your hips off the edge, bend your elbows to lower your body, then press back up. Keep your hips close to the bench. Bending your knees makes it easier.'],
-  ['Bar dips', 'push', '6 reps', 'dip', 'Support yourself on two parallel bars with straight arms and your shoulders pushed down. Bend your elbows to lower until your upper arms are about parallel to the floor, then press back up. Lean forward a little to work your chest more.'],
-  ['Ring dips', 'push', '4 reps', 'dip', 'Like bar dips, but on rings, which move. Keep the rings close to your body and turn them slightly outward at the top. Much harder than bars, so go slowly with a few reps first.'],
   ['Pull-ups', 'pull', '6 reps', 'bar', 'Overhand grip, hands about shoulder-width apart. Start hanging with straight arms, pull until your chin passes the bar, then lower slowly.'],
   ['Close-grip pull-ups', 'pull', '5 reps', 'bar', 'Overhand grip with your hands close together, about a fist apart. Pull your chin over the bar. This works your arms and the middle of your back more.'],
   ['Wide-grip pull-ups', 'pull', '5 reps', 'bar', 'Overhand grip with your hands wider than your shoulders. Pull your chest toward the bar. This works your sides and upper back more.'],
@@ -189,6 +186,46 @@ const EXLIB = [
   ['Goblet reverse lunges', 'wt', '8 per leg', 'wt', 'Hold a weight at your chest. Step one leg back and lower, then push through your front foot to return. Switch legs.']
 ];
 const exByName = n => EXLIB.find(e => e[0] === n);
+
+
+/* ---------- Kegel (pelvic floor) section (v17) ----------
+   move = [name, mode, tip]
+   mode 'k' = squeeze 3 s, relax 4 s.   mode 'b' = slow breathing (in 4 s, out 6 s) for stretch / relax moves.
+   Every move runs KACT seconds, then KREST seconds of rest (the rest after the last move is skipped).
+   mama:false = hidden in the MAMA programme (harder core work). */
+const KACT = 45, KREST = 15;
+const KM = {
+  butterfly: ['Butterfly beat', 'k', 'Sit tall with the soles of your feet together. Let your knees flap gently up and down like wings. Small, easy flaps. Keep your back tall and keep breathing.'],
+  bridge: ['Kegel bridge', 'k', 'Lie on your back, knees bent, feet flat. On SQUEEZE, tighten your pelvic floor and lift your hips until shoulders, hips and knees make a line. On RELAX, lower slowly and let go completely.'],
+  diamond: ['Diamond leg raise', 'k', 'Lie on your back. Put the soles of your feet together and let your knees fall open like a diamond. Keep your lower back pressed down. On SQUEEZE, lift your feet slowly toward the ceiling. On RELAX, lower with control. Stop if your lower back arches or hurts.'],
+  kneelThrust: ['Kneeling hip thrust', 'k', 'Kneel upright with your hands on your hips. On SQUEEZE, tighten your pelvic floor and glutes and push your hips gently forward. On RELAX, sit back a little. Small moves. Put a folded towel under your knees if they hurt.'],
+  crabBreath: ['Crab breathing stretch', 'b', 'Sit with your hands behind you, knees bent, feet flat. Lift your hips a little if it is comfortable. Breathe in slowly into your belly. Breathe out and let your belly and pelvic floor fully relax. This is the cool-down.'],
+  shinBox: ['Shin box switch', 'k', 'Sit with both knees bent and dropped to one side. Hands behind you for support. Each time you hear SQUEEZE, tighten your pelvic floor and slowly switch your knees to the other side. Relax and pause.'],
+  crabLift: ['Crab hip lift', 'k', 'Sit with your hands behind you, knees bent, feet flat. On SQUEEZE, tighten your pelvic floor and lift your hips like a table top. On RELAX, lower them. Keep your neck relaxed.'],
+  bridgeAbd: ['Bridge hip abduction', 'k', 'Hold a bridge with your hips lifted. On each SQUEEZE, let one knee open out to the side and bring it back. Alternate legs. Keep your hips level. Lower down when you get tired.'],
+  frog: ['Frog crunch', 'k', 'Lie on your back, soles together, knees open like a frog. Hands lightly behind your head. On SQUEEZE, curl your shoulders up a little. On RELAX, lower. Do not pull on your neck.'],
+  adductor: ['Adductor stretch', 'b', 'Lie on your back with your legs up in a wide V (or rest them on a wall). Breathe slowly and let the inner thighs stretch. Do not force it. Bend your knees if you feel pulling behind them.'],
+  sideKneel: ['Side kneel hip stretch', 'b', 'Kneel, stretch one leg out to the side, one hand on your lower back or the floor. Lean gently toward the straight leg and breathe slowly. Switch sides halfway.'],
+  rockFrog: ['Rocking frog stretch', 'b', 'On hands and knees with your knees wide. Slowly rock your hips back toward your heels and forward again. Breathe out as you go back. Stay in a comfortable range.'],
+  hipLunge: ['Hip opener lunge', 'b', 'From hands and knees, step one foot forward beside your hand and sink your hips gently forward. Breathe slowly. Switch legs halfway.'],
+  heelSit: ['Heel sit stretch', 'b', 'Sit back on your heels, hands behind your back or on your thighs. Lean forward a little and breathe slowly. If your knees or ankles hurt, skip this one.'],
+  lying: ['Lying Kegel', 'k', 'Lie on your back, knees bent, feet flat. On SQUEEZE, gently tighten and lift your pelvic floor, like stopping urine and holding back gas. On RELAX, let go fully. Do not squeeze your buttocks or hold your breath.'],
+  bridgeW: ['Kegel bridge', 'k', 'Lie on your back, knees bent. Breathe out and squeeze your pelvic floor as you lift your hips a little. Breathe in and lower slowly as you relax. Only lift as high as is comfortable.'],
+  kneeDrops: ['Knee drops', 'k', 'Lie on your back, knees bent and together. Squeeze as you bring your knees back to the middle. Relax as you let them fall slowly to one side. Alternate sides. Keep your shoulders flat.'],
+  kneeTuck: ['Knee tuck', 'k', 'Lie on your back. Squeeze, then slowly bring one knee toward your chest. Relax and lower. Alternate legs. Stop if your belly bulges along the middle or you feel pulling.'],
+  legExt: ['Alternating leg extend', 'k', 'Lie on your back with your knees bent and feet lifted (table top). Squeeze, then slowly stretch one leg out and lower it. Relax and bring it back. Alternate. Keep your lower back pressed down. Stop if your belly bulges along the middle or your back arches.'],
+  belly: ['Belly breathing', 'b', 'Lie on your back, hands on your belly, knees bent. Breathe in and let your belly and pelvic floor soften. Breathe out slowly. This relaxes the muscles after squeezing.']
+};
+const KEGEL = {
+  men: [
+    { id: 'KM1', name: 'Kegel Basics', desc: '5 moves. Start here.', sw: 'Mazoezi 5. Anza hapa.', moves: [KM.butterfly, KM.bridge, KM.diamond, KM.kneelThrust, KM.crabBreath] },
+    { id: 'KM2', name: 'Kegel Full', desc: '14 moves. When Basics feel easy.', sw: 'Mazoezi 14. Basics ikiwa rahisi.', moves: [KM.butterfly, KM.shinBox, KM.crabLift, KM.bridge, KM.bridgeAbd, KM.frog, KM.diamond, KM.adductor, KM.kneelThrust, KM.sideKneel, KM.rockFrog, KM.hipLunge, KM.heelSit, KM.crabBreath] }
+  ],
+  women: [
+    { id: 'KW1', name: 'Gentle Kegel', desc: '4 moves. Start here.', sw: 'Mazoezi 4. Anza hapa.', moves: [KM.lying, KM.bridgeW, KM.kneeDrops, KM.belly] },
+    { id: 'KW2', name: 'Core + Kegel', desc: '6 moves. A little more challenge.', sw: 'Mazoezi 6. Changamoto zaidi kidogo.', mama: false, moves: [KM.lying, KM.bridgeW, KM.kneeDrops, KM.kneeTuck, KM.legExt, KM.belly] }
+  ]
+};
 
 const MAMA_MESSAGES = [
   'Well done, mama. Healing takes time, and every gentle session counts.',
@@ -383,7 +420,21 @@ const SW = {
 "Same gender only. Once you both agree, you are locked in until Sunday night.": "Jinsia moja tu. Mkikubaliana, mnafungwa hadi Jumapili usiku.",
 "Ongoing 1v1s": "1v1 zinazoendelea",
 "Pair a 1v1": "Panga 1v1",
-"PAIR THEM": "WAPANGE"
+"PAIR THEM": "WAPANGE",
+"Kegel (pelvic floor)": "Kegel (misuli ya nyonga)",
+"Guided pelvic floor exercises with a timer. Squeeze, hold, relax.": "Mazoezi ya misuli ya nyonga yenye saa na maelekezo. Kaza, shikilia, legeza.",
+"OPEN KEGEL SECTION": "FUNGUA KEGEL",
+"How to do a Kegel": "Jinsi ya kufanya Kegel",
+"Find the muscle: imagine you are stopping urine mid-flow or holding back gas. The muscle that tightens is your pelvic floor. Use this only to find it. Never practise while urinating.": "Tafuta misuli: fikiria unazuia mkojo uliokuwa unatoka au unazuia upepo. Misuli inayokaza ni misuli ya nyonga. Tumia njia hii kuitafuta tu. Usifanye mazoezi wakati unakojoa.",
+"Follow the cue on screen. SQUEEZE: tighten gently and lift, for 3 seconds. RELAX: let go completely, for 4 seconds. Keep breathing. Do not squeeze your buttocks, thighs or belly hard.": "Fuata maelekezo kwenye skrini. KAZA: kaza taratibu na inua kwa sekunde 3. LEGEZA: achia kabisa kwa sekunde 4. Endelea kupumua. Usikaze makalio, mapaja au tumbo kwa nguvu.",
+"Stop and see a doctor if you feel pelvic pain or burning, or if leaking gets worse. If you already have constant pelvic pain or very tight muscles there, ask a doctor before doing Kegels.": "Acha na umwone daktari ukihisi maumivu au kuwaka kwenye nyonga, au kuvuja kukiongezeka. Ikiwa tayari una maumivu ya nyonga ya kudumu au misuli ya hapo imebana sana, muulize daktari kabla ya kufanya Kegel.",
+"Choose a routine": "Chagua mpangilio",
+"Moves in this routine": "Mazoezi ya mpangilio huu",
+"START KEGEL": "ANZA KEGEL",
+"KEGEL DONE": "KEGEL IMEKAMILIKA",
+"Well done. Short and regular beats long and hard. Aim for 3 to 4 days a week.": "Hongera. Kidogo na kila mara ni bora kuliko kwa nguvu mara moja. Lenga siku 3 hadi 4 kwa wiki.",
+"START AGAIN": "ANZA TENA",
+"Kegel done. Well done.": "Kegel imekamilika. Hongera."
 };
 const REPS_SW = [[' per side', ' kila upande'], [' per leg', ' kila mguu'], [' per arm', ' kila mkono'], [' reps', ' marudio'], [' seconds', ' sekunde'], [' breaths', ' pumzi']];
 const WARM_SW = [['Tembea mahali pamoja', 'Inua magoti na peleka mikono.'], ['Zungusha mabega', 'Mizunguko mikubwa polepole. Badilisha upande katikati.'],
@@ -394,7 +445,7 @@ const WARM_MAMA_SW = [['Tembea taratibu', 'Inua magoti chini kidogo na peleka mi
   ['Squats polepole hadi kiti', 'Shuka kidogo. Toa pumzi unaposimama.'], ['Tembea na pumua', 'Punguza kasi na pumua kwa kina.']];
 const MESSAGES_SW = ['Kuanza ndio sehemu ngumu, nawe umefanya hivyo. Nguvu hujengwa dakika moja baada ya nyingine.', 'Umemaliza. Pumzika vizuri, kunywa maji, na urudi na nguvu zaidi.', 'Kila mazoezi yana maana. Weka rahisi na endelea kujitokeza.'];
 const MAMA_MESSAGES_SW = ['Hongera, mama. Kupona huchukua muda, na kila mazoezi laini yana maana.', 'Umejitokeza kwa ajili yako leo. Pumzika, kunywa maji, na uwe mpole kwa mwili wako.'];
-const DYN_IDS = ['pauseBtn', 'auGo', 'remNote', 'buildDialog', 'duMine', 'duInv', 'duPick', 'duLive', 'duMsg', 'admDuList', 'admDuMsg', 'admDuA', 'admDuB'];
+const DYN_IDS = ['pauseBtn', 'auGo', 'remNote', 'buildDialog', 'duMine', 'duInv', 'duPick', 'duLive', 'duMsg', 'admDuList', 'admDuMsg', 'admDuA', 'admDuB', 'kgFor', 'kgList', 'kgNote', 'kgPreview', 'kgStep', 'kgTotal', 'kgLabel', 'kgCue', 'kgName', 'kgTip', 'kgNext', 'kgPause'];
 
 /* ---------- Browser app ---------- */
 if (typeof document !== 'undefined') (function () {
@@ -404,7 +455,7 @@ if (typeof document !== 'undefined') (function () {
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  const sel = Object.assign({ prog: 'women', work: 0, mins: 12, sound: true, voice: true, level: 'normal', days: [], remTime: '18:00', lastRem: '', mamaOk: false, safeOk: false, stage: 'beginner', equip: [], lang: ((navigator.language || '').toLowerCase().indexOf('sw') === 0 ? 'sw' : 'en') }, store.get('emom_sel', {}));
+  const sel = Object.assign({ prog: 'women', work: 0, mins: 12, sound: true, voice: true, level: 'normal', days: [], remTime: '18:00', lastRem: '', mamaOk: false, safeOk: false, stage: 'beginner', equip: [], kg: 0, lang: ((navigator.language || '').toLowerCase().indexOf('sw') === 0 ? 'sw' : 'en') }, store.get('emom_sel', {}));
   if (!Array.isArray(sel.days)) sel.days = [];
   if (!Array.isArray(sel.equip)) sel.equip = [];
   if (!['beginner', 'advanced'].includes(sel.stage)) sel.stage = 'beginner';
@@ -695,7 +746,7 @@ if (typeof document !== 'undefined') (function () {
     h.push('<div class="seg five" id="buCats">' + EXCAT.map(c => '<button data-bu="cat" data-c="' + c[0] + '" class="' + (c[0] === b.cat ? 'on' : '') + '">' + catName(c[0]) + '</button>').join('') + '</div>');
     EXLIB.filter(e => e[1] === b.cat).forEach(e => {
       const added = b.picks.includes(e[0]), full = n >= 4;
-      const tag = e[3] === 'bar' ? L('needs a bar', 'inahitaji bar') : e[3] === 'dip' ? L('needs dip bars or rings', 'inahitaji bar za dips au rings') : e[3] === 'wt' ? L('needs a weight', 'inahitaji uzito') : L('no equipment', 'bila vifaa');
+      const tag = e[3] === 'bar' ? L('needs a bar', 'inahitaji bar') : e[3] === 'wt' ? L('needs a weight', 'inahitaji uzito') : L('no equipment', 'bila vifaa');
       h.push('<div class="bu-row"><div><b>' + esc(e[0]) + '</b><small>' + esc(trReps(e[2])) + ' · ' + tag + '</small></div>' +
         '<button class="bu-i" data-bu="info" data-n="' + esc(e[0]) + '" aria-label="How to">?</button>' +
         '<button class="bu-add" data-bu="add" data-n="' + esc(e[0]) + '"' + (added || full ? ' disabled' : '') + '>' + (added ? L('ADDED', 'IMEONGEZWA') : L('ADD', 'ONGEZA')) + '</button></div>');
@@ -970,7 +1021,7 @@ if (typeof document !== 'undefined') (function () {
 
   /* ----- timer ----- */
   const elapsed = () => session.acc + (session.status === 'running' ? Date.now() - session.startedAt : 0);
-  function show(id) { ['setup', 'session', 'done', 'warmup', 'auth', 'board', 'hxView', 'admView', 'duelView'].forEach(v => $(v).hidden = v !== id); window.scrollTo(0, 0); }
+  function show(id) { ['setup', 'session', 'done', 'warmup', 'auth', 'board', 'hxView', 'admView', 'duelView', 'kegelView', 'kegelRun'].forEach(v => $(v).hidden = v !== id); window.scrollTo(0, 0); }
 
   function start() {
     if (session.status !== 'idle' || warm.status === 'running') return;   // guard: never start twice
@@ -1086,6 +1137,91 @@ if (typeof document !== 'undefined') (function () {
   function unlockScreen() { try { session.wakeLock && session.wakeLock.release(); } catch (e) {} session.wakeLock = null; }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && session.status === 'running') { lockScreen(); tick(); } });
 
+  /* ----- Kegel section (v17) ----- */
+  const kset = () => sel.prog === 'men' ? 'men' : 'women';
+  const kroutines = () => KEGEL[kset()].filter(r => !(sel.prog === 'mama' && r.mama === false));
+  const kmins = r => Math.ceil((r.moves.length * (KACT + KREST) - KREST) / 60);
+  const kexList = r => r.moves.map(m => [m[0], m[1] === 'b' ? L('45 sec · slow breathing', 'sekunde 45 · pumzi polepole') : L('45 sec · squeeze 3, relax 4', 'sekunde 45 · kaza 3, legeza 4'), m[2]]);
+  const kg = { status: 'idle', acc: 0, startedAt: 0, ticker: null, r: null, key: '', cue: '', fired: {} };
+  const kgEl = () => kg.acc + (kg.status === 'running' ? Date.now() - kg.startedAt : 0);
+  function renderKegel() {
+    const rs = kroutines(); if (!(sel.kg >= 0 && sel.kg < rs.length)) sel.kg = 0;
+    $('kgFor').textContent = kset() === 'men' ? L('Kegel for men', 'Kegel kwa wanaume') : sel.prog === 'mama' ? L('Kegel after birth (gentle)', 'Kegel baada ya kujifungua (laini)') : L('Kegel for women', 'Kegel kwa wanawake');
+    $('kgList').innerHTML = '';
+    rs.forEach((x, i) => {
+      const b = document.createElement('button');
+      b.className = 'wk' + (i === sel.kg ? ' on' : ''); b.setAttribute('aria-pressed', i === sel.kg);
+      b.innerHTML = '<i class="id">' + x.id + '</i><b>' + x.name + '</b><span>' + L(x.desc, x.sw) + ' · ' + kmins(x) + L(' min', ' dak') + '</span>';
+      b.onclick = () => { sel.kg = i; saveSel(); renderKegel(); };
+      $('kgList').appendChild(b);
+    });
+    $('kgNote').textContent = L('Each move is 45 seconds of work and 15 seconds of rest. 3 to 4 days a week is enough.', 'Kila zoezi ni sekunde 45 za kazi na sekunde 15 za kupumzika. Siku 3 hadi 4 kwa wiki zinatosha.');
+    fillList($('kgPreview'), { ex: kexList(rs[sel.kg]) }, -1, true);
+  }
+  function startKegel() {
+    if (session.status !== 'idle' || warm.status === 'running' || kg.status !== 'idle') return;
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+    const rs = kroutines(); if (!(sel.kg >= 0 && sel.kg < rs.length)) sel.kg = 0;
+    Object.assign(kg, { status: 'running', acc: 0, startedAt: Date.now(), r: rs[sel.kg], key: '', cue: '', fired: {} });
+    $('kgLive').hidden = false; $('kgDone').hidden = true; $('kgPause').textContent = T('PAUSE');
+    show('kegelRun'); lockScreen();
+    kg.ticker = setInterval(kgTick, 250); kgTick();
+  }
+  function stopKegel() { if (kg.ticker) clearInterval(kg.ticker); kg.ticker = null; kg.status = 'idle'; unlockScreen(); hush(); }
+  function kgFinish() {
+    stopKegel(); notify(true); speak(T('Kegel done. Well done.'));
+    $('kgLive').hidden = true; $('kgDone').hidden = false;
+  }
+  function kgTick() {
+    if (kg.status !== 'running') return;
+    const mv = kg.r.moves, n = mv.length, BL = (KACT + KREST) * 1000, total = n * BL - KREST * 1000, e = kgEl();
+    if (e >= total) return kgFinish();
+    const idx = Math.floor(e / BL), ib = (e - idx * BL) / 1000, resting = ib >= KACT;
+    const cur = mv[idx], nxt = mv[idx + 1], shown = resting ? nxt : cur;
+    const key = idx + (resting ? 'r' : 'a');
+    const left = Math.ceil((resting ? KACT + KREST : KACT) - ib);
+    let cue, cls;
+    if (resting) { cue = L('REST', 'PUMZIKA'); cls = 'rs'; }
+    else if (cur[1] === 'b') { if (ib % 10 < 4) { cue = L('BREATHE IN', 'VUTA PUMZI'); cls = 'sq'; } else { cue = L('BREATHE OUT', 'TOA PUMZI'); cls = 'rl'; } }
+    else { if (ib % 7 < 3) { cue = L('SQUEEZE', 'KAZA'); cls = 'sq'; } else { cue = L('RELAX', 'LEGEZA'); cls = 'rl'; } }
+    if (key !== kg.key) {
+      kg.key = key; kg.cue = cue; kg.fired = {}; notify(false);
+      const si = resting ? idx + 1 : idx;
+      $('kgImg').style.display = ''; $('kgImg').src = demoSrc(shown[0]); $('kgImg').alt = 'Animated demo of ' + shown[0];
+      $('kgName').textContent = shown[0]; $('kgTip').textContent = shown[2];
+      $('kgStep').textContent = L('Move ', 'Zoezi ') + (si + 1) + L(' of ', ' kati ya ') + n;
+      $('kgNext').textContent = resting ? L('Rest. Get into position.', 'Pumzika. Jiweke tayari.') : (nxt ? L('Next up: ', 'Inayofuata: ') + nxt[0] : L('Last move.', 'Zoezi la mwisho.'));
+      $('kgLabel').textContent = resting ? L('seconds of rest', 'sekunde za mapumziko') : L('seconds left on this move', 'sekunde zilizobaki kwenye zoezi hili');
+      speak(resting ? L('Rest. Next: ', 'Pumzika. Inayofuata: ') + nxt[0] + '.' : L('Move ', 'Zoezi ') + (idx + 1) + '. ' + cur[0] + '. ' + cue + '.');
+    } else if (cue !== kg.cue) {
+      kg.cue = cue;
+      if (sel.sound) beep(cls === 'sq' ? 880 : 520, 0.15);
+      speak(cue);
+    }
+    if (left <= 3 && !kg.fired['c' + left] && !(!resting && left === 0)) { kg.fired['c' + left] = 1; if (sel.sound) beep(660, 0.12); }
+    $('kgCue').textContent = cue; $('kgCue').className = 'kcue ' + cls;
+    $('kgTimer').textContent = left;
+    const rem = Math.ceil((total - e) / 1000);
+    $('kgTotal').textContent = Math.floor(rem / 60) + ':' + String(rem % 60).padStart(2, '0') + L(' left', ' zimebaki');
+    $('kgBar').style.width = (e / total * 100).toFixed(1) + '%';
+  }
+  function kgPauseResume() {
+    if (kg.status === 'running') {
+      kg.acc = kgEl(); kg.status = 'paused'; clearInterval(kg.ticker); kg.ticker = null; hush(); unlockScreen();
+      $('kgPause').textContent = T('RESUME');
+    } else if (kg.status === 'paused') {
+      kg.startedAt = Date.now(); kg.status = 'running'; $('kgPause').textContent = T('PAUSE'); lockScreen();
+      kg.ticker = setInterval(kgTick, 250); kgTick();
+    }
+  }
+  $('kegelBtn').onclick = () => { show('kegelView'); renderKegel(); };
+  $('kgStart').onclick = () => gate(startKegel);
+  $('kgPause').onclick = kgPauseResume;
+  $('kgStop').onclick = () => { stopKegel(); show('kegelView'); renderKegel(); };
+  $('kgAgain').onclick = startKegel;
+  $('kgBack').onclick = () => { show('kegelView'); renderKegel(); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && kg.status === 'running') { lockScreen(); kgTick(); } });
+
   /* ----- wiring ----- */
   document.querySelectorAll('.seg [data-prog]').forEach(b => b.onclick = () => { sel.prog = b.dataset.prog; sel.work = 0; saveSel(); renderSetup(); });
   let pending = null;
@@ -1105,7 +1241,7 @@ if (typeof document !== 'undefined') (function () {
   $('resetBtn').onclick = () => { if (confirm(T('Reset this workout? Your progress will be lost.'))) reset(); };
   $('againBtn').onclick = () => { show('setup'); renderSetup(); };
   $('homeBtn').onclick = () => { show('setup'); renderSetup(); refreshMe(); };
-  $('langBtn').onclick = () => { sel.lang = sel.lang === 'sw' ? 'en' : 'sw'; saveSel(); renderSetup(); renderProfile(); renderAuth(); translateDom(); };
+  $('langBtn').onclick = () => { sel.lang = sel.lang === 'sw' ? 'en' : 'sw'; saveSel(); renderSetup(); renderProfile(); renderAuth(); if (!$('kegelView').hidden) renderKegel(); translateDom(); };
   $('soundBtn').onclick = () => { sel.sound = !sel.sound; saveSel(); renderSetup(); };
   $('voiceBtn').onclick = () => { sel.voice = !sel.voice; saveSel(); renderSetup(); if (sel.voice) speak(T('Voice on.')); else hush(); };
   $('remBtn').onclick = setReminder;

@@ -180,3 +180,10 @@ select.plain{display:block;width:100%;min-height:52px;border-radius:14px;border:
 .bu-add{min-height:40px;padding:0 12px;border-radius:12px;border:0;background:var(--accent);color:#10120F;font-weight:900;font-size:12px}
 .bu-add:disabled{opacity:.35}
 .bu-how{margin:0;padding:8px 0 12px;opacity:.9;font-size:14px;line-height:1.45;border-bottom:1px solid var(--line)}
+
+.kegel strong{color:var(--accent)}
+.kegel p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.kcue{margin:6px 0 12px;text-align:center;font-weight:900;font-size:30px;letter-spacing:.08em;padding:14px 10px;border-radius:18px;background:var(--card);color:var(--muted);border:2px solid transparent;min-height:68px}
+.kcue.sq{background:var(--accent);color:#10120F;animation:pop .4s ease-out}
+.kcue.rl{background:var(--card);color:var(--accent);border-color:var(--accent)}
+.kcue.rs{color:var(--text)}

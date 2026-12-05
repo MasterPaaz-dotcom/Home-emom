@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HOME EMOM">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body data-prog="women">
 <header class="top">
@@ -82,6 +82,12 @@
     <button id="warmBtn" class="big ghost">START 3-MIN WARM-UP</button>
   </div>
 
+  <div class="card kegel" style="margin-top:12px">
+    <strong>Kegel (pelvic floor)</strong>
+    <p>Guided pelvic floor exercises with a timer. Squeeze, hold, relax.</p>
+    <button id="kegelBtn" class="big ghost">OPEN KEGEL SECTION</button>
+  </div>
+
   <h2>Today's four moves</h2>
   <p class="muted small hint">Tap a move to see how to do it.</p>
   <ol id="preview" class="ex-list"></ol>
@@ -136,6 +142,47 @@
   <ul id="duLive" class="lb"></ul>
   <p id="duMsg" class="muted"></p>
   <button class="big ghost backBtn">BACK TO HOME</button>
+</section>
+
+<section id="kegelView" class="view" hidden>
+  <h2 class="vt" id="kgFor">Kegel</h2>
+  <div class="card kegel">
+    <strong>How to do a Kegel</strong>
+    <p>Find the muscle: imagine you are stopping urine mid-flow or holding back gas. The muscle that tightens is your pelvic floor. Use this only to find it. Never practise while urinating.</p>
+    <p>Follow the cue on screen. SQUEEZE: tighten gently and lift, for 3 seconds. RELAX: let go completely, for 4 seconds. Keep breathing. Do not squeeze your buttocks, thighs or belly hard.</p>
+    <p>Stop and see a doctor if you feel pelvic pain or burning, or if leaking gets worse. If you already have constant pelvic pain or very tight muscles there, ask a doctor before doing Kegels.</p>
+  </div>
+  <h2>Choose a routine</h2>
+  <div id="kgList" class="stack"></div>
+  <p id="kgNote" class="muted small"></p>
+  <h2>Moves in this routine</h2>
+  <p class="muted small hint">Tap a move to see how to do it.</p>
+  <ol id="kgPreview" class="ex-list"></ol>
+  <button id="kgStart" class="big primary">START KEGEL</button>
+  <button class="big ghost backBtn">BACK TO HOME</button>
+</section>
+
+<section id="kegelRun" class="view" hidden>
+  <div id="kgLive">
+    <div class="chips"><span class="chip" id="kgStep"></span><span class="chip" id="kgTotal"></span></div>
+    <div class="timer-wrap"><div id="kgTimer" class="timer">45</div><div class="timer-label" id="kgLabel"></div></div>
+    <div id="kgCue" class="kcue"></div>
+    <div class="now card">
+      <img id="kgImg" class="demo" alt="" width="320" height="200" onerror="this.style.display='none'">
+      <div class="now-name" id="kgName"></div>
+      <p class="now-tip" id="kgTip"></p>
+      <p class="next" id="kgNext"></p>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="kgBar"></i></div>
+    <div class="controls" style="margin-top:18px"><button id="kgPause" class="big primary">PAUSE</button><button id="kgStop" class="big ghost">STOP</button></div>
+  </div>
+  <div id="kgDone" hidden>
+    <div class="done-mark">✓</div>
+    <h2 class="done-title">KEGEL DONE</h2>
+    <p class="msg">Well done. Short and regular beats long and hard. Aim for 3 to 4 days a week.</p>
+    <button id="kgAgain" class="big primary">START AGAIN</button>
+    <button id="kgBack" class="big ghost">BACK TO HOME</button>
+  </div>
 </section>
 
 <section id="hxView" class="view" hidden>
@@ -303,7 +350,7 @@
 </dialog>
 
 <p id="verStamp" class="muted small" style="text-align:center;margin:0 0 24px"></p>
-<script src="app.js?v=16"></script>
-<script>document.getElementById("verStamp").textContent="HOME EMOM · page v16 · code "+(window.EMOM_JS||"OLD (app.js not updated)");</script>
+<script src="app.js?v=17"></script>
+<script>document.getElementById("verStamp").textContent="HOME EMOM · page v17 · code "+(window.EMOM_JS||"OLD (app.js not updated)");</script>
 </body>
 </html>
